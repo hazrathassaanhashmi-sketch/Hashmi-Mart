@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashmiMart - My Orders</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>HashmiMart</h1>
+        <p>My Orders</p>
+    </header>
+
+    <section class="login-section">
+
+        <h2>My Orders</h2>
+
+        <div id="orders-container">
+    <p id="no-orders">You have no orders yet.</p>
+</div>
+
+        <br>
+
+        <a href="account.html">Back to My Account</a>
+
+        <br><br>
+
+        <a href="index.html">Back to Home</a>
+
+    </section>
+    <script>
+
+let orders = JSON.parse(localStorage.getItem("hashmiOrders")) || [];
+
+const container = document.getElementById("orders-container");
+function updateOrderStatus(index, newStatus) {
+
+    orders[index].status = newStatus;
+
+    localStorage.setItem("hashmiOrders", JSON.stringify(orders));
+
+    showOrders();
+
+    alert("Order status updated successfully!");
+
+}
+
+function showOrders() {
+
+    if (orders.length === 0) {
+        container.innerHTML = "<p>You have no orders yet.</p>";
+        return;
+    }
+
+    container.innerHTML = "";
+
+    orders.forEach(function(order, index) {
+        const trackingSteps = [
+    "Order Placed",
+    "Processing",
+    "Shipped",
+    "Out for Delivery",
+    "Delivered"
+];
+
+const currentStep = trackingSteps.indexOf(order.status);
+
+        let orderHTML = `
+            <div class="product-card">
+
+                <h3>Order #${order.orderNumber}</h3>
+
+                <p>Date: ${order.date}</p>
+
+                <p>Status: ${order.status}</p>
+                ${order.status !== "Cancelled" ? `
+    <label>Update Order Status:</label>
+
+    <select onchange="updateOrderStatus(${index}, this.value)">
+
+        <option value="Order Placed" ${order.status === "Order Placed" ? "selected" : ""}>Order Placed</option>
+
+        <option value="Processing" ${order.status === "Processing" ? "selected" : ""}>Processing</option>
+
+        <option value="Shipped" ${order.status === "Shipped" ? "selected" : ""}>Shipped</option>
+
+        <option value="Out for Delivery" ${order.status === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
+
+        <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
+
+    </select>
+` : ""}
+                <div class="order-tracking">
+
+    <h4>Order Tracking 🚚</h4>
+
+    <div class="tracking-status">
+
+        ${trackingSteps.map((step, i) => `
+            <div class="tracking-step ${i <= currentStep ? 'active' : ''}">
+                ${step}
+            </div>
+        `).join("")}
+
+    </div>
+
+</div>
+
+                <p>Total: Rs. ${order.total.toLocaleString("en-PK")}</p>
+
+                <h4>Products:</h4>
+
+                ${order.items.map(item => `
+                    <p>${item.name} - Rs. ${item.price.toLocaleString("en-PK")}</p>
+                `).join("")}
+
+                ${order.status !== "Cancelled" ? `
+                    <button onclick="cancelOrder(${index})">
+                        Cancel Order
+                    </button>
+                ` : ""}
+
+            </div>
+            <br>
+        `;
+
+        container.innerHTML += orderHTML;
+
+    });
+
+}
+
+function cancelOrder(index) {
+
+    let confirmCancel = confirm("Are you sure you want to cancel this order?");
+
+    if (confirmCancel) {
+
+        orders[index].status = "Cancelled";
+
+        localStorage.setItem("hashmiOrders", JSON.stringify(orders));
+
+        showOrders();
+
+        alert("Your order has been cancelled!");
+
+    }
+
+}
+
+showOrders();
+
+</script>
+
+</body>
+</html>

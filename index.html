@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashmiMart - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>HashmiMart</h1>
+        <p>Your Online Shopping Destination</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Categories</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="login.html">Login</a>
+<a href="signup.html">Sign Up</a>
+        <a href="#cart">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+
+    <section class="search">
+    <input type="text" id="search-input" placeholder="Search products...">
+    <button id="search-btn">Search</button>
+</section>
+
+    <section class="hero">
+        <h2>Welcome to HashmiMart!</h2>
+        <p>Discover Amazing Products at Great Prices.</p>
+        <button>Shop Now</button>
+    </section>
+    <!-- Featured Products -->
+
+<section class="products">
+
+    <h2>Featured Products</h2>
+    <p class="product-subtitle">Discover Our Best Products</p>
+
+    <div class="product-container">
+
+        <div class="product-card">
+
+    <a href="product.html">
+        <img src="image/smartphone.avif" alt="Smartphone">
+    </a>
+    <h3>Smartphone</h3>
+
+    <p class="price">Rs. 35,000</p>
+
+    <button>Add to Cart</button>
+
+</div>
+
+        <div class="product-card">
+
+    <a href="headphones.html">
+        <img src="image/headphones.avif" alt="Headphones">
+    </a>
+    <h3>Wireless Headphones</h3>
+
+    <p class="price">Rs. 4,500</p>
+
+    <button>Add to Cart</button>
+
+</div>
+
+        <div class="product-card">
+
+    <a href="watch.html">
+        <img src="image/watch.avif" alt="Smart Watch">
+    </a>
+    <h3>Smart Watch</h3>
+
+    <p class="price">Rs. 6,000</p>
+
+    <button>Add to Cart</button>
+
+</div>
+
+        <div class="product-card">
+
+    <a href="shoes.html">
+        
+    <img src="image/shoes.jpg" alt="Men Shoes">
+    </a>
+    <h3>Men's Shoes</h3>
+
+    <p class="price">Rs. 3,500</p>
+
+    <button>Add to Cart</button>
+
+</div>
+
+        <div class="product-card">
+
+    <a href="handbag.html">
+        <img src="image/handbag.webp" alt="Women's Handbag">
+    </a>
+    <h3>Women's Handbag</h3>
+
+    <p class="price">Rs. 5,000</p>
+
+    <button>Add to Cart</button>
+
+</div>
+
+        <div class="product-card">
+
+    <a href="home.html">
+        <img src="image/home.webp" alt="Home Accessories">
+    </a>
+    <h3>Home Accessories</h3>
+
+    <p class="price">Rs. 2,000</p>
+
+    <button>Add to Cart</button>
+
+</div>
+<div id="admin-products-container"></div>
+
+    </div>
+
+</section>
+
+    <!-- Product Categories -->
+<section class="categories">
+
+    <h2>Shop By Categories</h2>
+
+    <div class="category-container">
+
+        <div class="category-card">
+            <div class="category-icon">📱</div>
+            <h3>Electronics</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">👕</div>
+            <h3>Men's Fashion</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">👗</div>
+            <h3>Women's Fashion</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">⌚</div>
+            <h3>Watches</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">👟</div>
+            <h3>Shoes</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">🏠</div>
+            <h3>Home & Kitchen</h3>
+        </div>
+
+    </div>
+
+</section>
+<!-- Shopping Cart Section -->
+
+<section class="cart-section" id="cart">
+
+    <h2>My Shopping Cart 🛒</h2>
+
+    <div id="cart-items">
+        <p>Your cart is empty!</p>
+    </div>
+
+    <h3>Total: Rs. <span id="cart-total">0</span></h3>
+
+    <button id="clear-cart">Clear Cart</button>
+
+</section>
+<!-- Checkout Section -->
+<section class="checkout-section" id="checkout">
+
+    <h2>Checkout 🛍️</h2>
+
+    <form id="checkout-form">
+
+        <input type="text" id="customer-name"
+        placeholder="Enter Your Full Name" required>
+
+        <input type="tel" id="customer-phone"
+        placeholder="Enter Mobile Number" required>
+
+        <input type="text" id="customer-city"
+        placeholder="Enter Your City" required>
+
+        <textarea id="customer-address"
+        placeholder="Enter Your Complete Address" required></textarea>
+
+        <h3>Payment Method</h3>
+
+        <label>
+            <input type="radio" name="payment" value="COD" checked>
+            Cash on Delivery (COD)
+        </label>
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+</section>
+
+    <footer>
+        <p>© 2026 HashmiMart. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
