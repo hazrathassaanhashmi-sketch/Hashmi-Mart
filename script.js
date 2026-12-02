@@ -76,7 +76,7 @@ document.getElementById("clear-cart").addEventListener("click", function () {
     updateCart();
 
 });
-// Checkout System
+// Checkout System - WhatsApp Orders
 
 document.getElementById("checkout-form").addEventListener("submit", function(event) {
 
@@ -87,43 +87,42 @@ document.getElementById("checkout-form").addEventListener("submit", function(eve
         return;
     }
 
-    const name = document.getElementById("customer-name").value;
-    const phone = document.getElementById("customer-phone").value;
-    const city = document.getElementById("customer-city").value;
-    const address = document.getElementById("customer-address").value;
+    const name = document.getElementById("customer-name").value.trim();
+    const phone = document.getElementById("customer-phone").value.trim();
+    const city = document.getElementById("customer-city").value.trim();
+    const address = document.getElementById("customer-address").value.trim();
 
     const total = cart.reduce((sum, item) => sum + item.price, 0);
 
-    // Save order summary
-    let orders = JSON.parse(localStorage.getItem("hashmiOrders")) || [];
+    const orderNumber = "HM" + Date.now();
 
-    const newOrder = {
-        orderNumber: "HM" + Date.now(),
-        items: [...cart],
-        total: total,
-        date: new Date().toLocaleDateString(),
-        status: "Order Placed"
-    };
+    const itemsText = cart.map(function(item) {
+        return "- " + item.name + " — Rs. " +
+            item.price.toLocaleString("en-PK");
+    }).join("\n");
 
-    orders.push(newOrder);
-
-    localStorage.setItem("hashmiOrders", JSON.stringify(orders));
-
-    alert(
-        "Thank you, " + name + "!\n\n" +
-        "Your order has been placed.\n" +
-        "Mobile: " + phone + "\n" +
-        "City: " + city + "\n" +
-        "Address: " + address + "\n" +
+    const message =
+        "HashmiMart Order\n\n" +
+        "Order Number: " + orderNumber + "\n\n" +
+        "Products:\n" + itemsText + "\n\n" +
         "Total: Rs. " + total.toLocaleString("en-PK") + "\n" +
-        "Payment: Cash on Delivery"
-    );
+        "Payment: Cash on Delivery\n\n" +
+        "Customer Name: " + name + "\n" +
+        "Customer Phone: " + phone + "\n" +
+        "City: " + city + "\n" +
+        "Delivery Address: " + address;
 
-    cart = [];
-    updateCart();
-    
+    // Apna WhatsApp number yahan add karein:
+    // Pakistan number ka format: 92 ke baad number, bina + ya spaces
+    const yourWhatsAppNumber = "923434819104";
 
-    document.getElementById("checkout-form").reset();
+    const whatsappURL =
+        "https://wa.me/" + yourWhatsAppNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
 
 });// Display Admin Products on Homepage
 
