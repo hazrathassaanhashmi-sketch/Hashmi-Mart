@@ -122,7 +122,7 @@ document.getElementById("checkout-form").addEventListener("submit", function(eve
 
        window.open(whatsappURL, "_blank");
 
-);
+});
 
 // Display Admin Products on Homepage
 
