@@ -120,11 +120,11 @@ document.getElementById("checkout-form").addEventListener("submit", function(eve
         "https://wa.me/" + yourWhatsAppNumber +
         "?text=" + encodeURIComponent(message);
 
-    window.open(whatsappURL, "_blank");
+       window.open(whatsappURL, "_blank");
 
-});
+);
 
-});// Display Admin Products on Homepage
+// Display Admin Products on Homepage
 
 const adminProductsContainer = document.getElementById("admin-products-container");
 
