@@ -15,6 +15,11 @@
     <header>
         <h1>HashmiMart Admin</h1>
         <p>Welcome to Admin Dashboard</p>
+
+        <button id="logout-btn"
+            style="padding:10px 20px; margin:10px; cursor:pointer;">
+            Logout
+        </button>
     </header>
 
     <section class="admin-dashboard">
@@ -39,33 +44,60 @@
             </div>
 
         </div>
+
         <h2>Stock Alerts ⚠️</h2>
 
-<div id="low-stock-container">
-    <p>Loading stock information...</p>
-</div>
+        <div id="low-stock-container">
+            <p>Loading stock information...</p>
+        </div>
+
         <h2>Recent Orders 📦</h2>
 
-<div id="admin-orders-container">
-    <p>Loading orders...</p>
-</div>
+        <div id="admin-orders-container">
+            <p>Loading orders...</p>
+        </div>
 
         <h2>Manage Your Store</h2>
 
         <div class="admin-links">
 
-    <a href="index.html">Visit Website</a>
+            <a href="index.html">Visit Website</a>
 
-    <a href="orders.html">Manage Orders</a>
+            <a href="orders.html">Manage Orders</a>
 
-    <a href="product.html">View Products</a>
+            <a href="product.html">View Products</a>
 
-    <a href="manage-products.html">➕ Add / Manage Products</a>
+            <a href="manage-products.html">➕ Add / Manage Products</a>
 
-</div>
+        </div>
 
     </section>
+
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Supabase Configuration -->
+    <script src="supabase.js"></script>
+
+    <!-- Admin Dashboard JavaScript -->
     <script src="admin.js"></script>
+
+    <!-- Logout Function -->
+    <script>
+        document.getElementById("logout-btn").addEventListener("click", async function() {
+
+            const { error } = await supabaseClient.auth.signOut();
+
+            if (error) {
+                alert("Logout failed. Please try again.");
+                console.error(error);
+                return;
+            }
+
+            window.location.replace("admin-login.html");
+
+        });
+    </script>
 
 </body>
 </html>
